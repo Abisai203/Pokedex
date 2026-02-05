@@ -1,0 +1,18 @@
+{
+  "name": "pokedex-filtros-avanzados",
+  "version": "1.0.0",
+  "description": "PokéDex con Filtrado Lógico Avanzado - Proyecto Kanto Tech",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "keywords": ["pokedex", "pokemon", "api", "filtros"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
+    "cors": "^2.8.5"
+  }
+}

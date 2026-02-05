@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéDex - Kanto Tech | Filtrado Avanzado</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="pokeball-loader"></div>
+            <h2>Inicializando PokéDex...</h2>
+            <p id="loadingText">Conectando con la base de datos...</p>
+            <div class="loading-bar">
+                <div id="loadingProgress" class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="errorModal" class="modal">
+        <div class="modal-content error-modal">
+            <div class="error-icon">⚠️</div>
+            <h2>Error de Conexión</h2>
+            <p id="errorMessage">Ha ocurrido un error al conectar con la PokéAPI</p>
+            <div class="error-details" id="errorDetails"></div>
+            <button onclick="retryConnection()" class="btn-retry">
+                Reintentar Conexión
+            </button>
+            <button onclick="closeErrorModal()" class="btn-close-modal">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="mainContainer" class="main-container" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">⚡</div>
+                    <div>
+                        <h1 class="logo-title">KANTO TECH</h1>
+                        <p class="logo-subtitle">Advanced Research Database</p>
+                    </div>
+                </div>
+                <div class="stats-panel">
+                    <div class="stat-item">
+                        <span class="stat-label">Total</span>
+                        <span class="stat-value" id="totalPokemon">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Mostrando</span>
+                        <span class="stat-value" id="filteredCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tipos</span>
+                        <span class="stat-value" id="typesCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Super Buscador -->
+        <div class="search-toolbar">
+            <div class="toolbar-container">
+                <!-- Text Search -->
+                <div class="search-group">
+                    <label class="search-label">
+                        <span class="label-icon">🔍</span>
+                        Búsqueda
+                    </label>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input"
+                        placeholder="Nombre o número (#025, Pikachu)..."
+                    >
+                </div>
+
+                <!-- Type Filter -->
+                <div class="search-group">
+                    <label class="search-label">
+                        <span class="label-icon">🎯</span>
+                        Tipo Elemental
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="typeFilter" class="type-select" multiple size="1">
+                            <option value="">Todos los tipos</option>
+                        </select>
+                        <div class="selected-types" id="selectedTypes"></div>
+                    </div>
+                </div>
+
+                <!-- NOT Operator Switch -->
+                <div class="search-group switch-group">
+                    <label class="search-label">
+                        <span class="label-icon">⚡</span>
+                        Operador Lógico
+                    </label>
+                    <div class="switch-container">
+                        <label class="switch">
+                            <input type="checkbox" id="notOperator">
+                            <span class="switch-slider"></span>
+                        </label>
+                        <div class="switch-labels">
+                            <span class="switch-label-off">INCLUIR</span>
+                            <span class="switch-label-on">EXCLUIR (NOT)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clear Filters Button -->
+                <div class="search-group">
+                    <button id="clearFilters" class="btn-clear">
+                        <span>🔄</span>
+                        Limpiar Filtros
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <main class="results-container">
+            <!-- No Results Message -->
+            <div id="noResults" class="no-results" style="display: none;">
+                <div class="no-results-icon">🔍</div>
+                <h3>No se encontraron resultados</h3>
+                <p>Intenta ajustar tus filtros de búsqueda</p>
+            </div>
+
+            <!-- Pokemon Grid -->
+            <div id="pokemonGrid" class="pokemon-grid">
+                <!-- Las tarjetas se generarán dinámicamente con JavaScript -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                Desarrollado para <strong>Kanto Tech</strong> | 
+                Powered by <a href="https://pokeapi.co/" target="_blank">PokéAPI</a> | 
+                © 2024 Research Database System
+            </p>
+        </footer>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
